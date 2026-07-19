@@ -22,6 +22,30 @@
 extern "C" {
 #endif
 
+/* Backport shim: 0.10.5 の ddsrt には後年追加されたポインタ幅 atomic 演算が
+   無いため、children カウンタ 64bit 化パッチ（e3511d1）が必要とする演算を
+   ここで補う。 */
+ddsrt_attribute_no_sanitize (("thread"))
+static inline uintptr_t ddsrt_atomic_incptr_nv (volatile ddsrt_atomic_uintptr_t *x) {
+  return __sync_add_and_fetch (&x->v, (uintptr_t) 1);
+}
+ddsrt_attribute_no_sanitize (("thread"))
+static inline uintptr_t ddsrt_atomic_decptr_nv (volatile ddsrt_atomic_uintptr_t *x) {
+  return __sync_sub_and_fetch (&x->v, (uintptr_t) 1);
+}
+ddsrt_attribute_no_sanitize (("thread"))
+static inline void ddsrt_atomic_addptr (volatile ddsrt_atomic_uintptr_t *x, uintptr_t v) {
+  (void) __sync_add_and_fetch (&x->v, v);
+}
+ddsrt_attribute_no_sanitize (("thread"))
+static inline void ddsrt_atomic_andptr (volatile ddsrt_atomic_uintptr_t *x, uintptr_t v) {
+  (void) __sync_and_and_fetch (&x->v, v);
+}
+ddsrt_attribute_no_sanitize (("thread"))
+static inline uintptr_t ddsrt_atomic_orptr_ov (volatile ddsrt_atomic_uintptr_t *x, uintptr_t v) {
+  return __sync_fetch_and_or (&x->v, v);
+}
+
 struct dds_entity;
 
 /********************************************************************************************
