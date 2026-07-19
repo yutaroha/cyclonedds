@@ -1,3 +1,14 @@
 {
-  "cmake-args": [ "-DBUILD_IDLC=AUTO" ]
+  "name": "cyclonedds",
+  "type": "cmake",
+  "cmake-args": [
+    "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+    "-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -g",
+    "-DBUILD_TESTING=OFF",
+    "-DBUILD_EXAMPLES=OFF",
+    "-DBUILD_IDLC=OFF",
+    "-DENABLE_SECURITY=ON",
+    "-DENABLE_SSL=ON",
+    "-DENABLE_SHM=ON"
+  ]
 }

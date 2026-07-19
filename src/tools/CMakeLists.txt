@@ -16,5 +16,6 @@ add_subdirectory(_confgen)
 if(BUILD_IDLC)
   add_subdirectory(idlpp)
   add_subdirectory(idlc)
+  # ddsperf は idlc による型生成に依存するため、idlc 無効時はビルドしない
+  add_subdirectory(ddsperf)
 endif()
-add_subdirectory(ddsperf)
